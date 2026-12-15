@@ -15,6 +15,11 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TaRouteImport } from './routes/ta'
+import { Route as BrandAssetRouteImport } from './routes/brand.$asset'
+import { Route as FilmsAssetRouteImport } from './routes/films.$asset'
+import { Route as FontsAssetRouteImport } from './routes/fonts.$asset'
+import { Route as SoundsAssetRouteImport } from './routes/sounds.$asset'
+import { Route as StoryAssetRouteImport } from './routes/story.$asset'
 import { Route as TaCollectionRouteImport } from './routes/ta_.collection'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
@@ -49,6 +54,31 @@ const TaRoute = TaRouteImport.update({
   path: '/ta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrandAssetRoute = BrandAssetRouteImport.update({
+  id: '/brand/$asset',
+  path: '/brand/$asset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilmsAssetRoute = FilmsAssetRouteImport.update({
+  id: '/films/$asset',
+  path: '/films/$asset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FontsAssetRoute = FontsAssetRouteImport.update({
+  id: '/fonts/$asset',
+  path: '/fonts/$asset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SoundsAssetRoute = SoundsAssetRouteImport.update({
+  id: '/sounds/$asset',
+  path: '/sounds/$asset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryAssetRoute = StoryAssetRouteImport.update({
+  id: '/story/$asset',
+  path: '/story/$asset',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TaCollectionRoute = TaCollectionRouteImport.update({
   id: '/ta_/collection',
   path: '/ta/collection',
@@ -72,6 +102,11 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta': typeof TaRoute
+  '/brand/$asset': typeof BrandAssetRoute
+  '/films/$asset': typeof FilmsAssetRoute
+  '/fonts/$asset': typeof FontsAssetRoute
+  '/sounds/$asset': typeof SoundsAssetRoute
+  '/story/$asset': typeof StoryAssetRoute
   '/ta/collection': typeof TaCollectionRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
@@ -83,6 +118,11 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta': typeof TaRoute
+  '/brand/$asset': typeof BrandAssetRoute
+  '/films/$asset': typeof FilmsAssetRoute
+  '/fonts/$asset': typeof FontsAssetRoute
+  '/sounds/$asset': typeof SoundsAssetRoute
+  '/story/$asset': typeof StoryAssetRoute
   '/ta/collection': typeof TaCollectionRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
@@ -95,6 +135,11 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ta': typeof TaRoute
+  '/brand/$asset': typeof BrandAssetRoute
+  '/films/$asset': typeof FilmsAssetRoute
+  '/fonts/$asset': typeof FontsAssetRoute
+  '/sounds/$asset': typeof SoundsAssetRoute
+  '/story/$asset': typeof StoryAssetRoute
   '/ta_/collection': typeof TaCollectionRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
@@ -108,6 +153,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/ta'
+    | '/brand/$asset'
+    | '/films/$asset'
+    | '/fonts/$asset'
+    | '/sounds/$asset'
+    | '/story/$asset'
     | '/ta/collection'
     | '/api/auth/$'
     | '/api/files/$'
@@ -119,6 +169,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/ta'
+    | '/brand/$asset'
+    | '/films/$asset'
+    | '/fonts/$asset'
+    | '/sounds/$asset'
+    | '/story/$asset'
     | '/ta/collection'
     | '/api/auth/$'
     | '/api/files/$'
@@ -130,6 +185,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/ta'
+    | '/brand/$asset'
+    | '/films/$asset'
+    | '/fonts/$asset'
+    | '/sounds/$asset'
+    | '/story/$asset'
     | '/ta_/collection'
     | '/api/auth/$'
     | '/api/files/$'
@@ -142,6 +202,11 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TaRoute: typeof TaRoute
+  BrandAssetRoute: typeof BrandAssetRoute
+  FilmsAssetRoute: typeof FilmsAssetRoute
+  FontsAssetRoute: typeof FontsAssetRoute
+  SoundsAssetRoute: typeof SoundsAssetRoute
+  StoryAssetRoute: typeof StoryAssetRoute
   TaCollectionRoute: typeof TaCollectionRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSplatRoute: typeof ApiFilesSplatRoute
@@ -191,6 +256,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brand/$asset': {
+      id: '/brand/$asset'
+      path: '/brand/$asset'
+      fullPath: '/brand/$asset'
+      preLoaderRoute: typeof BrandAssetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/films/$asset': {
+      id: '/films/$asset'
+      path: '/films/$asset'
+      fullPath: '/films/$asset'
+      preLoaderRoute: typeof FilmsAssetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fonts/$asset': {
+      id: '/fonts/$asset'
+      path: '/fonts/$asset'
+      fullPath: '/fonts/$asset'
+      preLoaderRoute: typeof FontsAssetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sounds/$asset': {
+      id: '/sounds/$asset'
+      path: '/sounds/$asset'
+      fullPath: '/sounds/$asset'
+      preLoaderRoute: typeof SoundsAssetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story/$asset': {
+      id: '/story/$asset'
+      path: '/story/$asset'
+      fullPath: '/story/$asset'
+      preLoaderRoute: typeof StoryAssetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ta_/collection': {
       id: '/ta_/collection'
       path: '/ta/collection'
@@ -222,6 +322,11 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TaRoute: TaRoute,
+  BrandAssetRoute: BrandAssetRoute,
+  FilmsAssetRoute: FilmsAssetRoute,
+  FontsAssetRoute: FontsAssetRoute,
+  SoundsAssetRoute: SoundsAssetRoute,
+  StoryAssetRoute: StoryAssetRoute,
   TaCollectionRoute: TaCollectionRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSplatRoute: ApiFilesSplatRoute,
