@@ -576,3 +576,43 @@ main:has(.premium-hero[data-visible], .flex-film[data-in-view], .history-stage[d
   .hero-copy .eyebrow { font-size: 9px; }
   .album-skip { left: 2vw; gap: 4px; }
 }
+
+/* The published site adds a fixed 35px badge above the bottom safe area. */
+body:has(> #monstarx-powered-by) {
+  --badge-inset: max(16px, env(safe-area-inset-bottom));
+  --above-badge: calc(var(--badge-inset) + 35px + 12px);
+}
+body:has(> #monstarx-powered-by) :is(.story-sound, .mobile-enquiry) {
+  bottom: var(--above-badge);
+}
+body:has(> #monstarx-powered-by) .footer-bottom {
+  padding-bottom: var(--above-badge);
+}
+/* Leave the Flex enquiry and the timeline controls accessible. */
+body:has(> #monstarx-powered-by) main:has(.flex-film[data-in-view]):not(:has(.premium-hero[data-visible])) .story-sound {
+  top: max(16px, env(safe-area-inset-top));
+  bottom: auto;
+}
+body:has(> #monstarx-powered-by) main:has(.history-stage[data-visible]) .story-sound {
+  top: auto;
+  bottom: var(--badge-inset);
+  left: max(16px, env(safe-area-inset-left));
+  right: auto;
+}
+body:has(> #monstarx-powered-by) .history-layout {
+  padding-bottom: max(0px, calc(var(--above-badge) - 3svh));
+}
+@media (max-width: 800px) {
+  body:has(> #monstarx-powered-by) .album-credit {
+    left: max(16px, env(safe-area-inset-left));
+    transform: none;
+    max-width: calc(100% - 230px);
+    white-space: normal;
+    text-wrap: balance;
+  }
+  body:has(> #monstarx-powered-by) main:has(.premium-hero[data-visible]:not(.is-reading)) .story-sound {
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    bottom: var(--badge-inset);
+  }
+}
