@@ -59,10 +59,19 @@ export const seo: SeoConfig = {
       "summary": "Thangam Studio is a photography studio and digital color lab in Mannargudi, with a history dating to 1971. Discover wedding, engagement and Valaikappu photography, studio portraits, photo printing, customised frames and personalised gifts."
     },
     {
+      "path": "/brand/$asset"
+    },
+    {
       "path": "/collection",
       "title": "The Collection — Thangam Studio",
       "description": "Discover photography, personalised photo gifts and studio stories from Thangam Digital Color Lab & Studio, Mannargudi.",
       "summary": "Browse photography, gifts and dated celebrations from Thangam Studio, plus five video stories linked to the studio’s original Instagram posts."
+    },
+    {
+      "path": "/films/$asset"
+    },
+    {
+      "path": "/fonts/$asset"
     },
     {
       "path": "/llms.txt"
@@ -72,14 +81,40 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/sitemap.xml"
+    },
+    {
+      "path": "/sounds/$asset"
+    },
+    {
+      "path": "/story/$asset"
+    },
+    {
+      "path": "/ta"
+    },
+    {
+      "path": "/ta/collection"
     }
   ],
   "paths": [
     "/",
+    "/brand/$asset",
     "/collection",
+    "/films/$asset",
+    "/fonts/$asset",
     "/llms.txt",
     "/robots.txt",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/sounds/$asset",
+    "/story/$asset",
+    "/ta",
+    "/ta/collection"
+  ],
+  "privatePaths": [
+    "/llms.txt",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/ta",
+    "/ta/collection"
   ]
 }
 

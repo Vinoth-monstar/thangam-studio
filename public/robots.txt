@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Allow: /
+
+Sitemap: https://thangam-studio.monstarx.app/sitemap.xml
+# Plain-language summary for AI answer engines: https://thangam-studio.monstarx.app/llms.txt
