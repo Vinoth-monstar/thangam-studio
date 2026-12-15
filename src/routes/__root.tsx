@@ -8,7 +8,17 @@ import { seoHead } from '@/lib/monstarx/seo'
 export const Route = createRootRoute({
   head: (ctx) => {
     const seo = seoHead(ctx)
-    return { ...seo, links: [...seo.links, { rel: 'icon', type: 'image/svg+xml', href: '/brand/thangam-favicon.svg' }, { rel: 'apple-touch-icon', href: '/brand/thangam-favicon.png' }, { rel: 'stylesheet', href: appCss }] }
+    return {
+      ...seo,
+      // The localized pages each supply a complete LocalBusiness graph.
+      scripts: [],
+      links: [
+        ...seo.links,
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/thangam-favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/brand/thangam-favicon.png' },
+        { rel: 'stylesheet', href: appCss },
+      ],
+    }
   },
   shellComponent: RootDocument,
   component: RootLayout,

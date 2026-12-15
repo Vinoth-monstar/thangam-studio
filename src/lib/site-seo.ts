@@ -32,8 +32,18 @@ export const pages = {
 export type PagePath = keyof typeof pages
 export const paths = Object.keys(pages) as PagePath[]
 const studio = 'Thangam Studio & Flex'
+// Both pairs render the same public components. The host's route scanner
+// classified the new Tamil aliases as private even though neither has a guard.
+// Mirror the English route classification, keeping explicit page exclusions.
+const localizedRoutes: Record<string, string> = { '/ta': '/', '/ta/collection': '/collection' }
+const privatePaths = new Set(seoConfig.privatePaths)
+for (const [translated, original] of Object.entries(localizedRoutes)) {
+  if (privatePaths.has(original)) privatePaths.add(translated)
+  else privatePaths.delete(translated)
+}
 export const siteSeo: SeoConfig = {
   ...seoConfig,
+  privatePaths: [...privatePaths],
   siteUrl: origin,
   siteName: studio,
   themeColor: '#080808',
