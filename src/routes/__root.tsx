@@ -3,15 +3,13 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-r
 import { useLocale } from '@/lib/locale'
 
 import appCss from '../styles.css?url'
+import { seoHead } from '@/lib/monstarx/seo'
 
 export const Route = createRootRoute({
-  head: () => ({
-    links: [
-      { rel: 'icon', type: 'image/svg+xml', href: '/brand/thangam-favicon.svg' },
-      { rel: 'apple-touch-icon', href: '/brand/thangam-favicon.png' },
-      { rel: 'stylesheet', href: appCss },
-    ],
-  }),
+  head: (ctx) => {
+    const seo = seoHead(ctx)
+    return { ...seo, links: [...seo.links, { rel: 'icon', type: 'image/svg+xml', href: '/brand/thangam-favicon.svg' }, { rel: 'apple-touch-icon', href: '/brand/thangam-favicon.png' }, { rel: 'stylesheet', href: appCss }] }
+  },
   shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: NotFound,
