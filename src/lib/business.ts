@@ -4,6 +4,10 @@ import selection from '../business-selection.json'
 type Topic = 'wedding' | 'maternity' | 'couples' | 'studio' | 'mugs' | 'frames' | 'shirts' | 'celebrations'
 export type CollectionCategory = 'all' | 'photography' | 'gifts' | 'celebrations'
 
+export function validateCollectionSearch({ category }: Record<string, unknown>): { category: CollectionCategory } {
+  return { category: category === 'photography' || category === 'gifts' || category === 'celebrations' ? category : 'all' }
+}
+
 function editorial(text: string): { title: string; description: string; topic: Topic; category: Exclude<CollectionCategory, 'all'> } {
   if (/Valaikappu Photography/i.test(text)) return { title: 'Valaikappu Photography', description: 'The blessings, the traditions, the joy of a new beginning. Remember every detail of this beautiful chapter.', topic: 'maternity', category: 'photography' }
   if (/நிச்சயதார்த்தம்/.test(text)) return { title: 'Engagement & Couple Photography', description: 'A new chapter together. Photographs to hold on to the joy of your engagement and your story as a couple.', topic: 'couples', category: 'photography' }

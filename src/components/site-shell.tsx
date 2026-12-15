@@ -1,22 +1,48 @@
+import { useLocale } from '@/lib/locale'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from '@tanstack/react-router'
-import { Aperture, ArrowUpRight, Menu, MessageCircle, Phone, X } from 'lucide-react'
+import { Link, useLocation } from '@tanstack/react-router'
+import { ArrowUpRight, Camera, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { business } from '@/lib/business'
 
 const sectionLinks = [
-  { label: 'Photography', hash: 'photography' },
-  { label: 'Prints & gifts', hash: 'gifts' },
-  { label: 'Our studio', hash: 'studio' },
+  { label: 'Thangam Studio', tamil: 'தங்கம் ஸ்டுடியோ', hash: 'photography' },
+  { label: 'Thangam Flex', tamil: 'தங்கம் ஃப்ளெக்ஸ்', hash: 'flex' },
+  { label: 'Gifts & keepsakes', tamil: 'பரிசுகள்', hash: 'gifts' },
+  { label: 'Since 1971', tamil: '1971 முதல்', hash: 'studio' },
 ]
 
-export function Brand({ footer = false }: { footer?: boolean }) {
-  return <Link to="/" aria-label={`${business.name} home`} className={`brand flex w-fit items-center gap-3 ${footer ? 'text-paper' : 'text-paper'}`}>
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold"><Aperture size={26} strokeWidth={1.2} /></span>
-    <span><span className="block font-display text-[29px] leading-none tracking-[-1.5px]">thangam<span className="text-gold">.</span></span><span className="mt-1.5 block text-[8px] font-semibold uppercase tracking-[3px]">Studio {business.since && `· Since ${business.since}`}</span></span>
-  </Link>
+export function Brand() {
+  const { t, home } = useLocale()
+  return (
+    <Link
+      to={home}
+      aria-label={t('Thangam Studio and Thangam Flex home', 'தங்கம் ஸ்டுடியோ மற்றும் ஃப்ளெக்ஸ் முகப்பு')}
+      className="brand"
+    >
+      <img
+        className="brand-art"
+        src="/brand/thangam-studio-flex.svg"
+        width="201"
+        height="52"
+        alt={t('Thangam Studio and Flex', 'தங்கம் ஸ்டுடியோ மற்றும் ஃப்ளெக்ஸ்')}
+      />
+    </Link>
+  )
 }
 
 export function SiteHeader() {
+  const { t, ta, home, collection } = useLocale()
+  const { pathname, searchStr, hash } = useLocation()
+  // URL fragments aren't sent to the server. Add the section after hydration.
+  const [fragment, setFragment] = useState('')
+  useEffect(() => {
+    const sync = () => setFragment(window.location.hash)
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [hash, pathname])
+  const alternate = ta ? pathname.slice(3) || '/' : pathname === '/' ? '/ta' : '/ta' + pathname
+
   const [open, setOpen] = useState(false)
   const menuToggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -29,43 +55,155 @@ export function SiteHeader() {
     document.addEventListener('keydown', closeWithEscape)
     return () => document.removeEventListener('keydown', closeWithEscape)
   }, [open])
-  return <header className="site-header relative z-30 border-b border-white/10 bg-ink">
-    <div className="page-width flex h-[96px] items-center justify-between gap-4">
-      <Brand />
-      <nav aria-label="Main navigation" className="hidden items-center gap-9 lg:flex">
-        {sectionLinks.map(link => <Link key={link.hash} to="/" hash={link.hash} className="nav-link">{link.label}</Link>)}
-        <Link to="/collection" search={{ category: 'all' }} className="nav-link" activeProps={{ className: 'text-gold' }}>The collection</Link>
+  return (
+    <header className="site-header">
+      <div className="page-width header-inner">
+        <Brand />
+        <nav aria-label={t('Main navigation', 'முதன்மைப் பட்டி')} className="desktop-navigation">
+          {sectionLinks.map((link) => (
+            <a key={link.hash} href={`${home}#${link.hash}`} className="nav-link">
+              {t(link.label, link.tamil)}
+            </a>
+          ))}
+          <Link
+            to={collection}
+            search={{ category: 'all' }}
+            className="nav-link"
+            activeProps={{ className: 'nav-active' }}
+          >
+            {t('The collection', 'படத்தொகுப்பு')}
+          </Link>
+        </nav>
+        <div className="header-actions">
+          <a
+            className="language-link"
+            href={alternate + searchStr + fragment}
+            lang={ta ? 'en' : 'ta'}
+            hrefLang={ta ? 'en-IN' : 'ta-IN'}
+          >
+            {ta ? 'English' : 'தமிழ்'}
+          </a>
+          <Link to={home} hash="contact" className="header-enquiry">
+            {t('Let’s make memories', 'தொடர்புக்கு')} <ArrowUpRight size={15} />
+          </Link>
+          <button
+            ref={menuToggle}
+            type="button"
+            aria-label={open ? t('Close navigation', 'பட்டியை மூடுக') : t('Open navigation', 'பட்டியைத் திறக்க')}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+            className="mobile-menu-toggle"
+          >
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+      </div>
+      <nav
+        id="mobile-navigation"
+        hidden={!open}
+        aria-label={t('Mobile navigation', 'கைபேசிப் பட்டி')}
+        className="mobile-navigation"
+      >
+        <div className="page-width mobile-navigation-links" onClick={() => setOpen(false)}>
+          {sectionLinks.map((link) => (
+            <a key={link.hash} href={`${home}#${link.hash}`}>
+              {t(link.label, link.tamil)}
+            </a>
+          ))}
+          <Link to={collection} search={{ category: 'all' }}>
+            {t('The collection', 'படத்தொகுப்பு')}
+          </Link>
+          <Link to={home} hash="contact" className="text-gold">
+            {t('Contact & directions', 'முகவரியும் தொடர்பும்')} <ArrowUpRight size={19} />
+          </Link>
+        </div>
       </nav>
-      <div className="flex items-center gap-4">
-        <Link to="/" hash="contact" className="hidden items-center gap-3 border-b border-gold pb-1.5 text-[12px] font-medium text-gold sm:flex">Let’s make memories <ArrowUpRight size={16} /></Link>
-        <button ref={menuToggle} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="flex size-11 items-center justify-center rounded-full border border-white/25 bg-ink text-paper lg:hidden">{open ? <X size={21} /> : <Menu size={21} />}</button>
-      </div>
-    </div>
-    <nav id="mobile-navigation" hidden={!open} aria-label="Mobile navigation" className="absolute inset-x-0 top-full border-b border-gold/30 bg-ink px-6 py-6 shadow-2xl lg:hidden">
-      <div className="flex flex-col gap-6" onClick={() => setOpen(false)}>
-        {sectionLinks.map(link => <Link key={link.hash} to="/" hash={link.hash} className="text-lg text-paper">{link.label}</Link>)}
-        <Link to="/collection" search={{ category: 'all' }} className="text-lg text-paper">The collection</Link>
-        <Link to="/" hash="contact" className="text-lg text-gold">Contact & directions</Link>
-      </div>
-    </nav>
-  </header>
+    </header>
+  )
 }
 
 export function ContactActions({ compact = false }: { compact?: boolean }) {
-  return <div className={`flex flex-wrap items-center gap-3 ${compact ? '' : 'mt-8'}`}>
-    {business.whatsapp && <a href={business.whatsapp} target="_blank" rel="noreferrer" className="button-gold"><MessageCircle size={17} /> Let’s talk on WhatsApp <ArrowUpRight size={17} /></a>}
-    {business.phoneHref && <a href={business.phoneHref} className="button-outline"><Phone size={16} /> Call the studio</a>}
-    {!business.whatsapp && <a href={business.instagram} target="_blank" rel="noreferrer" className="button-gold">{business.actionLabel} <ArrowUpRight size={17} /></a>}
-  </div>
+  const { t } = useLocale()
+  return (
+    <div className={`contact-actions ${compact ? 'contact-actions-compact' : ''}`}>
+      {business.whatsapp && (
+        <a href={business.whatsapp} target="_blank" rel="noreferrer" className="button-gold">
+          <MessageCircle size={16} /> {t('Enquire on WhatsApp', 'வாட்ஸ்அப்பில் கேட்க')} <ArrowUpRight size={16} />
+        </a>
+      )}
+      {business.phoneHref && (
+        <a href={business.phoneHref} className="button-outline">
+          <Phone size={15} /> {t('Call the studio', 'அழைக்க')}
+        </a>
+      )}
+      {!business.whatsapp && (
+        <a href={business.instagram} target="_blank" rel="noreferrer" className="button-gold">
+          {business.actionLabel} <ArrowUpRight size={16} />
+        </a>
+      )}
+    </div>
+  )
 }
 
 export function SiteFooter() {
-  return <footer className="border-t border-white/10 bg-ink text-paper">
-    <div className="page-width grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-      <div><Brand footer /><p className="mt-5 max-w-64 text-sm leading-7 text-muted">Photography, prints and little things that mean everything.</p></div>
-      <div><p className="eyebrow mb-5">Find your way</p><nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-4 gap-y-4 text-sm text-paper/80"><Link to="/" hash="photography">Photography</Link><Link to="/collection" search={{ category: 'all' }}>The collection</Link><Link to="/" hash="gifts">Prints & gifts</Link><Link to="/" hash="contact">Visit the studio</Link></nav></div>
-      <div><p className="eyebrow mb-5">Stay in the frame</p><a href={business.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-paper">Follow us on Instagram <ArrowUpRight size={16} className="text-gold" /></a><p className="mt-4 text-sm leading-6 text-muted">{business.location}{business.since && ` · Making memories since ${business.since}`}</p></div>
-    </div>
-    <div className="page-width flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-[11px] leading-5 text-muted sm:flex-row"><span>© {business.fullName}. All rights reserved.</span><span>Made for moments. Kept for generations.</span></div>
-  </footer>
+  const { t, home, collection, name, address, ta } = useLocale()
+  return (
+    <footer className="site-footer">
+      <div className="page-width">
+        <div className="footer-top">
+          <p>
+            {t('Made for moments.', 'ஒரு நொடியின் மகிழ்ச்சி.')}
+            <br />
+            <em>{t('Kept for generations.', 'பல தலைமுறைகளுக்கு.')}</em>
+          </p>
+          <a href={business.instagram} target="_blank" rel="noreferrer" className="text-link text-gold">
+            <Camera size={16} /> {t('Follow our stories', 'எங்களைப் பின்தொடர')} <ArrowUpRight size={14} />
+          </a>
+        </div>
+        <div className="footer-wordmark" aria-hidden="true">
+          THANGAM<span>.</span>
+        </div>
+        <div className="footer-information">
+          <div>
+            <p className="eyebrow">{t('At home in Mannargudi', 'எங்கள் ஊர் மன்னார்குடி')}</p>
+            <address>
+              {name}
+              <br />
+              {address}
+            </address>
+          </div>
+          <nav aria-label={t('Footer navigation', 'கீழ்ப் பட்டி')}>
+            <a href={home + '#photography'}>{t('Thangam Studio', 'தங்கம் ஸ்டுடியோ')}</a>
+            <a href={home + '#flex'}>{t('Thangam Flex', 'தங்கம் ஃப்ளெக்ஸ்')}</a>
+            <Link to={collection} search={{ category: 'all' }}>
+              {t('The collection', 'படத்தொகுப்பு')}
+            </Link>
+            <Link to={home} hash="gifts">
+              {t('Gifts & keepsakes', 'பரிசுகள்')}
+            </Link>
+            <Link to={home} hash="contact">
+              {t('Visit the studio', 'ஸ்டுடியோ முகவரி')}
+            </Link>
+          </nav>
+          <div className="footer-hello">
+            <p className="eyebrow">{t('A conversation away', 'தொடர்புக்கு')}</p>
+            {business.phoneHref && (
+              <a href={business.phoneHref}>
+                {business.phone} <ArrowUpRight size={16} />
+              </a>
+            )}
+            <span>{t('Photography. Flex printing. Personalised gifts.', 'புகைப்படம். ஃப்ளெக்ஸ் அச்சு. பரிசுகள்.')}</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {name}</span>
+          <span>
+            {ta ? `${business.since} முதல் உங்கள் நினைவுகளோடு.` : `Since ${business.since}. Still making memories.`}
+          </span>
+          <a href="#main-content">{t('Back to the top ↑', 'மேலே செல்ல ↑')}</a>
+        </div>
+      </div>
+    </footer>
+  )
 }

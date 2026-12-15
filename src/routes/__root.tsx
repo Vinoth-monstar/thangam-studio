@@ -1,27 +1,30 @@
 import type { ReactNode } from 'react'
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
-import { seoConfig, seoHead } from '@/lib/monstarx/seo'
+import { useLocale } from '@/lib/locale'
 
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
-  // Managed SEO supplies all page metadata; only stylesheet links are added here.
-  head: (ctx) => {
-    const seo = seoHead(ctx)
-    return { ...seo, links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap' }] }
-  },
+  head: () => ({
+    links: [
+      { rel: 'icon', type: 'image/svg+xml', href: '/brand/thangam-favicon.svg' },
+      { rel: 'apple-touch-icon', href: '/brand/thangam-favicon.png' },
+      { rel: 'stylesheet', href: appCss },
+    ],
+  }),
   shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const { ta } = useLocale()
   return (
-    <html lang={seoConfig.locale || 'en'}>
+    <html lang={ta ? 'ta-IN' : 'en-IN'}>
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-white text-neutral-900 antialiased">
+      <body className="min-h-screen bg-ink text-paper antialiased">
         {children}
         <Scripts />
       </body>
@@ -30,15 +33,29 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
-  return <><a href="#main-content" className="fixed -top-20 left-4 z-50 bg-gold px-5 py-3 text-sm font-semibold text-ink focus:top-4">Skip to content</a><Outlet /></>
+  const { t } = useLocale()
+  return (
+    <>
+      <a
+        href="#main-content"
+        className="fixed -top-20 left-4 z-50 bg-gold px-5 py-3 text-sm font-semibold text-ink focus:top-4"
+      >
+        {t('Skip to content', 'உள்ளடக்கத்துக்குச் செல்ல')}
+      </a>
+      <Outlet />
+    </>
+  )
 }
 
 function NotFound() {
+  const { t } = useLocale()
   return (
     <main className="flex min-h-screen items-center justify-center p-8 text-center">
       <div>
-        <h1 className="text-3xl font-semibold">Page not found</h1>
-        <p className="mt-2 text-neutral-500">The page you are looking for does not exist.</p>
+        <h1 className="text-3xl font-semibold">{t('Page not found', 'பக்கம் கிடைக்கவில்லை')}</h1>
+        <p className="mt-2 text-neutral-500">
+          {t('The page you are looking for does not exist.', 'நீங்கள் தேடும் பக்கம் இங்கே இல்லை.')}
+        </p>
       </div>
     </main>
   )
