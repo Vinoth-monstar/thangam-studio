@@ -2,20 +2,20 @@ import { useLocale } from '@/lib/locale'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, RotateCcw, X } from 'lucide-react'
-import { chapters as englishChapters, tamilChapters, makeArtwork } from './album-artwork'
+import { chapters, makeArtwork } from './album-artwork'
 import { renderBook } from './album-renderer'
 import { useStorySound } from './story-sound'
 
 const clamp = (n: number, max = 1) => Math.max(0, Math.min(n, max))
 const smooth = (n: number) => n * n * (3 - 2 * n)
-const last = englishChapters.length
+const last = chapters.length
 // Once the stage sticks, a small scroll opens the cover. Each following
 // chapter has its own reading interval before the next turn.
 const threshold = 0.1
 
 export function StudioAlbum({ children }: { children: (open: () => void) => ReactNode }) {
   const { ta, t } = useLocale()
-  const chapters = ta ? tamilChapters : englishChapters
+  const language = ta ? 'ta' : 'en'
   const sound = useStorySound()
   const [chapter, setChapter] = useState(0)
   const [visibleChapter, setVisibleChapter] = useState(1)
@@ -108,7 +108,8 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
       }
       origin = position
       started = performance.now()
-      duration = Math.min(1550, (Math.min(origin, target) < 1 ? 1180 : 820) * Math.sqrt(Math.abs(target - origin)))
+      const turnTime = Math.min(origin, target) < 1 ? 920 : 620
+      duration = Math.min(1100, turnTime * Math.sqrt(Math.abs(target - origin)))
       frame = requestAnimationFrame(animate)
     }
 
@@ -279,7 +280,7 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
     }
   }, [sound, ta])
 
-  const current = chapters[visibleChapter - 1]!
+  const current = chapters[visibleChapter - 1]![language]
   return (
     <section
       className="album-journey"
@@ -303,7 +304,7 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
               <ArrowRight size={16} strokeWidth={1.35} />
             </button>
             <span className="album-scroll-hint">
-              {t('or scroll to turn the pages', 'அல்லது கீழே நகர்த்திப் பக்கங்களைப் புரட்டுங்கள்')}
+              {t(`or scroll through all ${last} chapters`, `${last} அத்தியாயங்களையும் காண கீழே நகர்த்துங்கள்`)}
             </span>
           </div>
         </div>
@@ -339,12 +340,14 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
           </p>
           <div className="album-reader-bottom">
             <div className="album-controls">
+              {/* A scroll can start another turn before the click lands.
+                  Navigate relative to the spread the reader can actually see. */}
               <button
                 type="button"
-                onClick={() => navigate.current(chapter - 1)}
+                onClick={() => navigate.current(visibleChapter - 1)}
                 className="album-direction"
                 aria-label={
-                  chapter === 1
+                  visibleChapter === 1
                     ? t('Return to album cover', 'அட்டைக்குத் திரும்ப')
                     : t('Previous album chapter', 'முந்தைய பக்கம்')
                 }
@@ -364,15 +367,15 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
               </div>
               <button
                 type="button"
-                onClick={() => navigate.current(chapter + 1)}
+                onClick={() => navigate.current(visibleChapter + 1)}
                 className="album-direction"
                 aria-label={
-                  chapter === last
+                  visibleChapter === last
                     ? t('Replay from the wedding', 'திருமணத்திலிருந்து மீண்டும் பார்க்க')
                     : t('Next album chapter', 'அடுத்த பக்கம்')
                 }
               >
-                {chapter === last ? (
+                {visibleChapter === last ? (
                   <RotateCcw size={19} strokeWidth={1.4} />
                 ) : (
                   <ArrowRight size={20} strokeWidth={1.3} />
@@ -383,9 +386,9 @@ export function StudioAlbum({ children }: { children: (open: () => void) => Reac
               {chapters.map((item, i) => (
                 <button
                   type="button"
-                  key={item.name}
-                  aria-label={item.name}
-                  title={item.name}
+                  key={item.photo}
+                  aria-label={item[language].name}
+                  title={item[language].name}
                   aria-current={visibleChapter === i + 1 ? 'step' : undefined}
                   onClick={() => navigate.current(i + 1)}
                 />

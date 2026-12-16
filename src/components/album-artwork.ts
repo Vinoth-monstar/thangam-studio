@@ -1,113 +1,71 @@
 import { business } from '@/lib/business'
 
-// A fictional family across two contact sheets, separate from the studio portfolio.
+// The two contact sheets each hold four photographs in reading order.
+// Each spread pairs a full-page portrait with related prints on the facing page.
 export const chapters = [
   {
-    name: 'The wedding',
-    title: ['It began', 'with a laugh.'],
-    caption: ['Just before the garlands touched,', 'he whispered something. Only she', 'knows what he said.'],
-    alt: 'A bride and groom laughing together under a canopy of jasmine.',
+    photo: 0,
+    prints: [],
+    en: {
+      name: 'The wedding',
+      title: ['It began', 'with a laugh.'],
+      caption: ['He whispered as they exchanged', 'garlands. She still won’t tell us', 'what he said.'],
+      alt: 'A bride and groom laughing under a canopy of jasmine.',
+    },
+    ta: {
+      name: 'திருமணம்',
+      title: ['ஒரு சிரிப்பில்', 'தொடங்கியது.'],
+      caption: ['மாலை மாற்றும்போது அவர் ஏதோ', 'கிசுகிசுத்தார். என்னவென்று அவள்', 'இன்றும் எங்களிடம் சொல்லவில்லை.'],
+      alt: 'மல்லிகைப் பூப்பந்தலின் கீழ் சிரிக்கும் மணமக்கள்.',
+    },
   },
   {
-    name: 'Valaikappu',
-    title: ['A little', 'music for', 'the baby.'],
-    caption: ['One by one, her mother slips on', 'the glass bangles. A tiny kick', 'answers the chime.'],
-    alt: 'The bride, now expecting, watches her mother place bangles on her wrists.',
+    photo: 2,
+    prints: [1, 3],
+    en: {
+      name: 'Their little boy',
+      title: ['A laugh', 'like Appa’s.'],
+      caption: ['Before he was born, her bangles', 'made him kick. Now they', 'make him laugh.'],
+      alt: 'Amma cradles her newborn son. Two prints show her valaikappu and his ear piercing ceremony.',
+    },
+    ta: {
+      name: 'செல்ல மகன்',
+      title: ['அப்பாவைப் போல்', 'ஒரு சிரிப்பு.'],
+      caption: ['வளையல் சத்தம் கேட்டால்', 'வயிற்றில் உதைத்தவன்,', 'இப்போது சிரிக்கிறான்.'],
+      alt: 'அம்மாவின் மடியில் பச்சிளம் மகன். அருகே வளைகாப்பு, காதணி விழா படங்கள்.',
+    },
   },
   {
-    name: 'Their son is born',
-    title: ['Five fingers.', 'One promise.'],
-    caption: ['He wraps his hand around her finger.', 'She holds still, long after', 'he falls asleep.'],
-    alt: 'A newborn son sleeps against his mother, holding her finger.',
+    photo: 5,
+    prints: [4],
+    en: {
+      name: 'Their son’s wedding',
+      title: ['His turn', 'to whisper.'],
+      caption: ['The boy with the gold stud', 'leans in. His bride laughs.'],
+      alt: 'The son with his mother at graduation, then laughing with his bride in wedding garlands.',
+    },
+    ta: {
+      name: 'மகனின் திருமணம்',
+      title: ['இப்போது', 'அவன் முறை.'],
+      caption: ['தங்கத் தோடு போட்ட சிறுவன் இன்று', 'மணமகளிடம் கிசுகிசுக்கிறான்.', 'அவளும் சிரிக்கிறாள்.'],
+      alt: 'பட்டமளிப்பு விழாவில் அம்மாவுடன் மகன். திருமணத்தில் மணமகளுடன் அதே சிரிப்பு.',
+    },
   },
   {
-    name: 'Ear piercing · Kaadhani',
-    title: ['His first', 'glint of gold.'],
-    caption: ['A tiny stud, a temple courtyard,', 'and the man who can always', 'make him laugh.'],
-    alt: 'A little boy wearing a new gold ear stud laughs on a relative’s lap.',
-  },
-  {
-    name: 'Graduation day',
-    title: ['All grown', 'up, Amma.'],
-    caption: ['They call his name. In a crowd', 'of hundreds, he looks for', 'one face.'],
-    alt: 'The son in his cap and gown shares a smile with his mother.',
-  },
-  {
-    name: 'Their son’s wedding',
-    title: ['His turn', 'to whisper.'],
-    caption: ['The little boy with the gold stud', 'leans towards his bride. His parents', 'know that laugh.'],
-    alt: 'The son and his bride laugh as they exchange wedding garlands.',
-  },
-  {
-    name: 'A granddaughter',
-    title: ['Now he’s', 'Appa.'],
-    caption: [
-      'He holds his daughter for the',
-      'first time. Behind him, two people',
-      'are trying out “Paati” and “Thatha”.',
-    ],
-    alt: 'The son and his wife cradle their newborn daughter.',
-  },
-  {
-    name: 'Shashti Poorthi',
-    title: ['At sixty,', 'that same', 'laugh.'],
-    caption: [
-      'His parents exchange garlands again.',
-      'This time, their granddaughter',
-      'showers them with petals.',
-    ],
-    alt: 'Three generations celebrate the parents’ wedding renewal at sixty.',
-  },
-] as const
-
-export const tamilChapters = [
-  {
-    name: 'திருமணம்',
-    title: ['ஒரு சிரிப்பில்', 'தொடங்கியது.'],
-    caption: ['மாலை மாற்றும் முன் அவர்', 'ஏதோ கிசுகிசுத்தார். என்ன', 'என்பது அவளுக்கு மட்டுமே தெரியும்.'],
-    alt: 'மல்லிகைப் பூப்பந்தலின் கீழ் சிரிக்கும் மணமக்கள்.',
-  },
-  {
-    name: 'வளைகாப்பு',
-    title: ['குழந்தைக்கு', 'ஒரு தாலாட்டு.'],
-    caption: ['அம்மா ஒவ்வொரு வளையலாக', 'அணிவிக்கிறாள். அந்த ஓசைக்குப்', 'பதிலாக ஒரு சின்ன உதை.'],
-    alt: 'மகளுக்குக் கண்ணாடி வளையல்களை அணிவிக்கும் அம்மா.',
-  },
-  {
-    name: 'மகன் பிறந்த நாள்',
-    title: ['ஐந்து விரல்கள்.', 'ஒரு வாக்குறுதி.'],
-    caption: ['அம்மாவின் விரலை இறுகப்', 'பிடித்துத் தூங்கிவிட்டான்.', 'அவளோ அசையாமல் இருக்கிறாள்.'],
-    alt: 'அம்மாவின் விரலைப் பிடித்தபடி உறங்கும் பச்சிளம் குழந்தை.',
-  },
-  {
-    name: 'காதணி விழா',
-    title: ['காதோரம்', 'மின்னும் தங்கம்.'],
-    caption: ['கோயில் முற்றம். ஒரு குட்டித் தோடு.', 'அவனைச் சிரிக்க வைக்கத் தெரிந்த', 'மாமாவின் மடி.'],
-    alt: 'புதிய தங்கத் தோட்டுடன் மாமா மடியில் சிரிக்கும் சிறுவன்.',
-  },
-  {
-    name: 'பட்டமளிப்பு',
-    title: ['வளர்ந்துவிட்டேன்,', 'அம்மா!'],
-    caption: ['அவன் பெயரை அழைக்கிறார்கள்.', 'நூற்றுக்கணக்கான முகங்களில்', 'அவன் தேடுவது ஒரே முகம்.'],
-    alt: 'பட்டமளிப்பு உடையில் அம்மாவைப் பார்த்துச் சிரிக்கும் மகன்.',
-  },
-  {
-    name: 'மகனின் திருமணம்',
-    title: ['இப்போது', 'அவன் முறை.'],
-    caption: ['தங்கத் தோடு போட்ட சிறுவன் இன்று', 'மணமகளிடம் கிசுகிசுக்கிறான்.', 'அந்தச் சிரிப்பு பெற்றோருக்குப் பழக்கம்.'],
-    alt: 'மாலை மாற்றும்போது சிரிக்கும் மகனும் மருமகளும்.',
-  },
-  {
-    name: 'பேத்தியின் வரவு',
-    title: ['இன்று அவனும்', 'ஓர் அப்பா.'],
-    caption: ['முதன்முறையாக மகளை ஏந்துகிறான்.', 'பின்னால் இருவர் “பாட்டி”, “தாத்தா”', 'என்று சொல்லிப் பார்க்கிறார்கள்.'],
-    alt: 'புதிதாகப் பிறந்த மகளைத் தழுவும் பெற்றோர்.',
-  },
-  {
-    name: 'அறுபதாம் கல்யாணம்',
-    title: ['அறுபதிலும்', 'அதே சிரிப்பு.'],
-    caption: ['அப்பாவும் அம்மாவும் மீண்டும்', 'மாலை மாற்றுகிறார்கள்.', 'இந்த முறை மலர் தூவுவது பேத்தி.'],
-    alt: 'தாத்தா பாட்டியின் அறுபதாம் கல்யாணத்தில் மூன்று தலைமுறைகள்.',
+    photo: 7,
+    prints: [6],
+    en: {
+      name: 'Shashti Poorthi',
+      title: ['At sixty,', 'the same laugh.'],
+      caption: ['His parents exchange garlands', 'again. This time, their granddaughter', 'showers them with petals.'],
+      alt: 'The young couple cradle their daughter. A few years later, she scatters petals at her grandparents’ wedding renewal.',
+    },
+    ta: {
+      name: 'அறுபதாம் கல்யாணம்',
+      title: ['அறுபதிலும்', 'அதே சிரிப்பு.'],
+      caption: ['அப்பாவும் அம்மாவும் மீண்டும்', 'மாலை மாற்றுகிறார்கள்.', 'இந்த முறை மலர் தூவுவது பேத்தி.'],
+      alt: 'மகனும் மருமகளும் கைகளில் ஏந்திய குழந்தை, இன்று தாத்தா பாட்டியின் அறுபதாம் கல்யாணத்தில் மலர் தூவுகிறாள்.',
+    },
   },
 ] as const
 
@@ -294,41 +252,73 @@ function cover(ta: boolean, first?: HTMLImageElement) {
   return ctx.canvas
 }
 
-function page(index: number, left: boolean, ta: boolean, sheet?: HTMLImageElement) {
+// A small, mounted print keeps the earlier moment on the same leaf as its caption.
+function mountedPrint(ctx: Context, sheet: HTMLImageElement, photo: number, x: number, angle: number) {
+  const width = 260
+  const height = 300
+  ctx.save()
+  ctx.translate(x, 537)
+  ctx.rotate(angle)
+  ctx.shadowColor = '#1a0e0454'
+  ctx.shadowOffsetY = 7
+  ctx.shadowBlur = 16
+  ctx.fillStyle = '#fff9ea'
+  ctx.fillRect(-width / 2 - 10, -height / 2 - 10, width + 20, height + 20)
+  ctx.shadowColor = 'transparent'
+  portrait(ctx, sheet, photo, -width / 2, -height / 2, width, height)
+  ctx.restore()
+}
+
+function page(index: number, left: boolean, ta: boolean, sheets: HTMLImageElement[]) {
   const ctx = paper()
-  const chapter = (ta ? tamilChapters : chapters)[index]!
+  const { photo, prints, en, ta: tamil } = chapters[index]!
+  const chapter = ta ? tamil : en
+  const sheet = sheets[Math.floor(photo / 4)]
   const hasPhoto = left === (index % 2 === 1)
-  const light = index !== 3 && index !== 7
+  const light = index !== chapters.length - 1
   ctx.fillStyle = light ? '#f1e6ce' : '#201d19'
   ctx.fillRect(0, 0, w, h)
   ctx.textAlign = 'center'
   const ink = light ? '#32291f' : '#efe5d1'
   const accent = light ? '#89612e' : gold
   if (hasPhoto && sheet) {
-    portrait(ctx, sheet, index, 0, 0, w, h)
+    portrait(ctx, sheet, photo, 0, 0, w, h)
   } else if (hasPhoto) {
     ctx.fillStyle = ctx.strokeStyle = accent
     medallion(ctx, 400, 500, 118)
   } else {
     grain(ctx, 0.034)
     ctx.fillStyle = ctx.strokeStyle = accent
-    label(ctx, chapter.name, 400, 108, 21, 4)
-    line(ctx, 342, 161, 458, 161)
-    const baseline = chapter.title.length === 3 ? 305 : 362
+    const hasPrints = prints.length > 0
+    label(ctx, chapter.name, 400, hasPrints ? 80 : 108, 21, 4)
+    const rule = hasPrints ? 121 : 161
+    line(ctx, 342, rule, 458, rule)
+    const baseline = hasPrints ? 225 : 362
     chapter.title.forEach((text, n) => {
       const italic = n === chapter.title.length - 1
       ctx.fillStyle = italic ? accent : ink
       ctx.font = ta ? '400 68px "Noto Serif Tamil"' : (italic ? 'italic ' : '') + '111px ' + serif
-      ctx.fillText(text, 400, baseline + n * 110, 684)
+      ctx.fillText(text, 400, baseline + n * (hasPrints ? 102 : 110), 684)
+    })
+    prints.forEach((print, n) => {
+      const source = sheets[Math.floor(print / 4)]
+      if (!source) return
+      const x = prints.length === 1 ? 400 : n ? 555 : 245
+      mountedPrint(ctx, source, print, x, n ? 0.046 : -0.046)
     })
     ctx.fillStyle = ink
     ctx.font = ta ? '30px "Noto Sans Tamil", Manrope' : '32px Manrope, sans-serif'
-    chapter.caption.forEach((text, n) => ctx.fillText(text, 400, 655 + n * (ta ? 56 : 48), 678))
+    const leading = ta ? 52 : 46
+    const middle = hasPrints ? 811 : 703
+    chapter.caption.forEach((text, n) =>
+      ctx.fillText(text, 400, middle + (n - (chapter.caption.length - 1) / 2) * leading, 678),
+    )
     ctx.fillStyle = accent
-    line(ctx, 344, 845, 456, 845)
+    const footer = hasPrints ? 949 : 918
+    line(ctx, 344, footer - 46, 456, footer - 46)
     if (index === chapters.length - 1)
-      label(ctx, ta ? 'தங்கம்  ·  தலைமுறைகள் தோறும்' : 'Thangam   ·   For every generation', 400, 918, 18, 3)
-    else label(ctx, (ta ? 'தங்கம்  /  0' : 'Thangam   /   0') + (index + 1), 400, 918, 18, 4)
+      label(ctx, ta ? 'தங்கம்  ·  தலைமுறைகள் தோறும்' : 'Thangam   ·   For every generation', 400, footer, 18, 3)
+    else label(ctx, (ta ? 'தங்கம்  /  0' : 'Thangam   /   0') + (index + 1), 400, footer, 18, 4)
   }
   // The gutter belongs to the printed page, so it follows the binding on the reverse.
   const shade = ctx.createLinearGradient(left ? w : 0, 0, left ? 0 : w, 0)
@@ -344,12 +334,8 @@ function page(index: number, left: boolean, ta: boolean, sheet?: HTMLImageElemen
 
 export function makeArtwork(repaint: () => void, ta: boolean) {
   const sheets: HTMLImageElement[] = []
-  const spread = (index: number) => {
-    const sheet = sheets[Math.floor(index / 4)]
-    return [page(index, true, ta, sheet), page(index, false, ta, sheet)] as const
-  }
-  // Only retain the current spread and its neighbours. Full-size canvases
-  // for all eight spreads are expensive on phones, especially during a curl.
+  const spread = (index: number) => [page(index, true, ta, sheets), page(index, false, ta, sheets)] as const
+  // Bound the memory used by full-size canvases on phones during a turn.
   const cache = new Map<number, ReturnType<typeof spread>>()
   const art = {
     cover: cover(ta),

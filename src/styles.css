@@ -68,7 +68,7 @@
   .mobile-navigation-links a { display: flex; align-items: center; justify-content: space-between; font: 28px var(--font-display); }
   .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
   .contact-actions-compact { margin-top: 0; }
-  .album-journey { --stage: max(100svh, 680px); --step: 58svh; position: relative; height: calc(var(--stage) + var(--chapters) * var(--step)); }
+  .album-journey { --stage: max(100svh, 680px); --step: 50svh; position: relative; height: calc(var(--stage) + var(--chapters) * var(--step)); }
   .premium-hero {
     --spread: min(85vw, 98svh, 1030px);
     --trim: max(0px, var(--stage) - 100svh);
