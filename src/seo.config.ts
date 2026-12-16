@@ -110,6 +110,7 @@ export const seo: SeoConfig = {
     "/ta/collection"
   ],
   "privatePaths": [
+    "/",
     "/llms.txt",
     "/robots.txt",
     "/sitemap.xml",
