@@ -32,11 +32,11 @@ export const pages = {
 export type PagePath = keyof typeof pages
 export const paths = Object.keys(pages) as PagePath[]
 const studio = 'Thangam Studio & Flex'
-// Both pairs render the same public components. The host's route scanner
-// classified the new Tamil aliases as private even though neither has a guard.
-// Mirror the English route classification, keeping explicit page exclusions.
+// MonstarX's scanner can flag the unguarded homepage and its Tamil alias.
+// Only correct the inferred classification. Explicit noindex settings still apply.
 const localizedRoutes: Record<string, string> = { '/ta': '/', '/ta/collection': '/collection' }
 const privatePaths = new Set(seoConfig.privatePaths)
+privatePaths.delete('/')
 for (const [translated, original] of Object.entries(localizedRoutes)) {
   if (privatePaths.has(original)) privatePaths.add(translated)
   else privatePaths.delete(translated)
